@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>PROMPTBLE – Get More From AI Faster</title>
+		<meta name="description" content="PROMPTBLE: Curated high-impact AI prompts for students, business, job seekers & creators. Save time and get better results." />
+	<meta name="color-scheme" content="light dark" />
+	<link rel="preload" href="style.css" as="style" />
+	<link rel="stylesheet" href="style.css" />
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%23000'/%3E%3Ctext x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='56' font-weight='700' fill='%23fff'%3EPB%3C/text%3E%3C/svg%3E" />
+	<meta name="theme-color" content="#0f0f17" />
+		<meta property="og:title" content="PROMPTBLE" />
+		<meta property="og:description" content="PROMPTBLE curates AI prompts for students, business, job seekers & more." />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://promptble.example" />
+	<meta property="og:image" content="https://promptble.example/og.png" />
+	<style>
+		/* Critical minimal styles (full styles in style.css) */
+		:root { --bg: #0f1115; --fg:#f5f7fa; --acc:#6366f1; }
+		html{scroll-behavior:smooth}
+		body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+		.noscript-warning{padding:1rem;background:#ffbf00;color:#000;text-align:center;font-weight:600}
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#library" aria-label="Skip to prompt library">Skip to prompts</a>
+	<noscript><div class="noscript-warning">JavaScript is disabled. Basic content is visible but interactive filtering & copy features require JS.</div></noscript>
+
+	<header class="site-header" id="top">
+		<div class="wrap flex between center-v">
+					<div class="brand">
+				<span class="logo" aria-hidden="true">🤖</span>
+						<span class="wordmark">PROMPT<span class="accent">BLE</span></span>
+			</div>
+			<nav class="main-nav" aria-label="Primary">
+				<ul id="nav-links">
+					<li><a href="#categories">Categories</a></li>
+					<li><a href="#library">Library</a></li>
+					<li><a href="#use">How To Use</a></li>
+					<li><a href="#subscribe">Updates</a></li>
+					<li><a id="adminNavLink" href="#admin">Admin</a></li>
+				</ul>
+			</nav>
+			<div class="header-actions">
+				<button id="themeToggle" class="secondary" aria-label="Toggle dark mode">🌙</button>
+					<button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">☰</button>
+			</div>
+		</div>
+	</header>
+
+	<section class="hero" aria-labelledby="hero-title">
+		<div class="wrap hero-inner">
+			<h1 id="hero-title">Get More From AI. Faster.</h1>
+			<p class="lead">PROMPTBLE curates proven, high-leverage prompts for students, business operators, job seekers, marketers, creators & more. Stop guessing. Copy, adapt & get results.</p>
+			<form id="instantSearchTop" class="search-form" role="search" aria-label="Search prompt library (top)">
+				<input type="search" id="topSearchInput" placeholder="Search prompts (e.g. pitch deck, resume bullets, study guide)" aria-label="Search prompts" autocomplete="off" />
+				<button type="submit" class="btn">Search</button>
+			</form>
+			<div class="hero-cta">
+				<a href="#library" class="btn primary xl">Explore Library ↓</a>
+				<a href="#submit" class="btn outline">Submit a Prompt</a>
+			</div>
+			<ul class="benefits" aria-label="Key benefits">
+				<li>✅ Battle-tested wording</li>
+				<li>⚡ Faster iterations</li>
+				<li>🎯 Higher quality output</li>
+				<li>🧠 Structured thinking</li>
+			</ul>
+		</div>
+	</section>
+
+	<section id="categories" class="categories wrap" aria-labelledby="cat-title">
+		<h2 id="cat-title">Popular Categories</h2>
+		<div class="category-grid" id="categoryGrid" role="list">
+			<!-- Filled dynamically -->
+		</div>
+	</section>
+
+	<section id="library" class="library" aria-labelledby="library-title">
+		<div class="wrap">
+			<div class="library-head">
+				<h2 id="library-title">Prompt Library</h2>
+				<p class="sub">Filter, search, copy. Save your favorites.</p>
+			</div>
+			<div class="controls" role="region" aria-label="Library controls">
+				<div class="control-row">
+					<div class="search-wrap">
+						<label for="searchInput" class="visually-hidden">Search prompts</label>
+						<input id="searchInput" type="search" placeholder="Search all prompts" autocomplete="off" />
+						<button id="clearSearch" class="icon-btn" aria-label="Clear search" hidden>✕</button>
+					</div>
+					<div class="select-wrap">
+						<label for="categorySelect" class="visually-hidden">Filter by category</label>
+						<select id="categorySelect" aria-label="Category filter">
+							<option value="">All Categories</option>
+						</select>
+					</div>
+					<div class="select-wrap">
+						<label for="sortSelect" class="visually-hidden">Sort prompts</label>
+						<select id="sortSelect" aria-label="Sort prompts">
+							<option value="popular">Most Popular</option>
+							<option value="new">Newest</option>
+							<option value="az">A → Z</option>
+						</select>
+					</div>
+					<button id="favoritesToggle" class="secondary" aria-pressed="false">★ Favorites</button>
+				</div>
+				<div class="active-filters" id="activeFilters" aria-live="polite"></div>
+			</div>
+			<div id="resultsMeta" class="results-meta" aria-live="polite"></div>
+			<div id="promptGrid" class="prompt-grid" role="list" aria-label="Prompt results"></div>
+			<div id="pagination" class="pagination" aria-label="Prompt pagination">
+				<button id="pagePrev" class="secondary small" aria-label="Previous page">Prev</button>
+				<span id="pageInfo" class="small"></span>
+				<button id="pageNext" class="secondary small" aria-label="Next page">Next</button>
+			</div>
+			<div id="noResults" class="no-results" hidden>No prompts match. Try different keywords or filters.</div>
+		</div>
+	</section>
+
+	<section id="use" class="how wrap" aria-labelledby="how-title">
+		<h2 id="how-title">How To Get The Best Output</h2>
+		<ol class="steps">
+			<li><strong>Pick</strong> a prompt → adjust context (industry, goal, audience).</li>
+			<li><strong>Clarify</strong> constraints: length, tone, format, perspective.</li>
+			<li><strong>Iterate</strong> by asking: improve clarity, add nuance, challenge assumptions.</li>
+			<li><strong>Refine</strong> with critique loops: "Act as editor" / "List weaknesses".</li>
+			<li><strong>Track</strong> what works; save favorites inside PROMPTBLE.</li>
+		</ol>
+	</section>
+
+	<section id="submit" class="submit wrap" aria-labelledby="submit-title">
+		<h2 id="submit-title">Submit a Prompt</h2>
+		<p>Know a prompt that consistently delivers? Share it. We'll review & credit community contributors (optional).</p>
+		<form id="submitForm" class="stack" novalidate>
+			<label>Category
+				<select name="category" required>
+					<option value="">Select…</option>
+					<option>Students</option>
+					<option>Business</option>
+					<option>Job Seekers</option>
+					<option>Marketing</option>
+					<option>Product</option>
+					<option>Writing</option>
+				</select>
+			</label>
+			<label>Title
+				<input name="title" required maxlength="120" placeholder="e.g. Rapid Research Summary" />
+			</label>
+			<label>Prompt
+				<textarea name="prompt" required rows="6" placeholder="Paste the exact wording..."></textarea>
+			</label>
+			<label>Your name (optional)
+				<input name="author" maxlength="80" placeholder="Display name for credit" />
+			</label>
+			<button class="btn primary" type="submit">Send Prompt</button>
+			<p id="submitStatus" class="form-status" aria-live="polite"></p>
+		</form>
+	</section>
+
+	<section id="subscribe" class="subscribe" aria-labelledby="sub-title">
+		<div class="wrap sub-grid">
+			<div>
+				<h2 id="sub-title">Stay Updated</h2>
+				<p>Monthly drop of the most effective new prompts & frameworks. Zero spam.</p>
+				<form id="emailForm" class="inline-form" novalidate>
+					<label class="visually-hidden" for="emailInput">Email address</label>
+						<input id="emailInput" type="email" required placeholder="you@example.com" autocomplete="email" />
+						<button type="submit" class="btn primary">Subscribe</button>
+				</form>
+				<p id="emailStatus" class="form-status" aria-live="polite"></p>
+			</div>
+			<div class="mini-faq">
+				<h3>Why prompts matter?</h3>
+				<p>Precision drastically reduces revision cycles. Structured prompts yield structured answers.</p>
+				<h3>Will this stay free?</h3>
+				<p>Core library yes. Advanced packs may arrive later.</p>
+			</div>
+		</div>
+	</section>
+
+	<footer class="site-footer" aria-label="Footer">
+		<div class="wrap footer-grid">
+			<div>
+			<div class="brand small"><span class="logo">🤖</span> PROMPT<span class="accent">BLE</span></div>
+			<p class="tagline">PROMPTBLE helps you accelerate thinking with better prompts.</p>
+				<button id="exportFavorites" class="secondary small">Export Favorites</button>
+			</div>
+			<nav aria-label="Footer">
+				<ul class="footer-links">
+					<li><a href="#top">Back to top ↑</a></li>
+					<li><a href="#submit">Submit Prompt</a></li>
+					<li><a href="#use">Usage Guide</a></li>
+					<li><a href="#subscribe">Newsletter</a></li>
+				</ul>
+			</nav>
+			<div>
+				<ul class="social-links">
+					<li><a rel="noopener" target="_blank" href="https://instagram.com/promptble.ai">Instagram</a></li>
+					<li><a rel="noopener" target="_blank" href="https://youtube.com/@DevArea">YouTube</a></li>
+				</ul>
+			</div>
+			<div class="legal small">
+						<p>Community sourced & curated. Verify outputs before use. © <span id="year"></span> PROMPTBLE.</p>
+			</div>
+		</div>
+	</footer>
+
+			<!-- Refine Modal -->
+			<div id="refineModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="refineTitle" hidden>
+				<div class="modal-backdrop" data-close="true"></div>
+				<div class="modal-content">
+					<h3 id="refineTitle">Refine Prompt</h3>
+					<p class="small" style="margin:-.25rem 0 .5rem; opacity:.8">Add optional guidance (tone, audience, length, constraints). We’ll append this to the base prompt and copy it for you.</p>
+					<form id="refineForm" class="stack">
+						<input type="hidden" name="base" />
+						<label>Tone
+							<input name="tone" placeholder="e.g. concise, friendly, academic" />
+						</label>
+						<label>Audience
+							<input name="audience" placeholder="e.g. VP Marketing, freshmen, hiring manager" />
+						</label>
+						<label>Length/Format
+							<input name="length" placeholder="e.g. 6 bullets, 200 words, table" />
+						</label>
+						<label>Constraints/Notes
+							<textarea name="notes" rows="3" placeholder="Any extra constraints..."></textarea>
+						</label>
+						<div class="modal-actions">
+							<button type="button" class="secondary" id="refineCancel">Cancel</button>
+							<button type="button" class="btn primary" id="refineCopy">Copy Refined</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+						<!-- Admin Dashboard -->
+			<section id="admin" class="admin wrap" aria-labelledby="admin-title" hidden>
+								<h2 id="admin-title">Admin Dashboard</h2>
+								<p class="sub">Only visible to you after login. Manage prompts, submissions, and subscribers.</p>
+												<div style="margin:.5rem 0 1rem; display:flex; gap:.5rem; align-items:center; flex-wrap:wrap;">
+													<button id="logoutBtn" class="secondary small">Log out</button>
+													<button id="resetAdminPassword" class="secondary small">Reset Admin Password</button>
+														<span id="adminWelcome" class="small" aria-live="polite"></span>
+												</div>
+				<p class="sub">Local-only admin tools. Add prompts or review user submissions on this device.</p>
+												<div class="admin-grid">
+														<div id="panelAddPrompt" class="panel">
+						<h3>Add Prompt</h3>
+						<form id="addPromptForm" class="stack" novalidate>
+							<label>Category
+								<select name="category" required>
+									<option value="">Select…</option>
+									<option>Students</option>
+									<option>Business</option>
+									<option>Job Seekers</option>
+									<option>Marketing</option>
+									<option>Product</option>
+									<option>Writing</option>
+									<option>Creators</option>
+									<option>Teams</option>
+								</select>
+							</label>
+							<label>Title
+								<input name="title" required maxlength="120" />
+							</label>
+							<label>Tags (comma separated)
+								<input name="tags" placeholder="research, summarize" />
+							</label>
+							<label>Popularity (0-100)
+								<input name="popularity" type="number" min="0" max="100" value="60" />
+							</label>
+							<label>Prompt
+								<textarea name="body" required rows="6"></textarea>
+							</label>
+							<button class="btn primary" type="submit">Add to Library</button>
+							<p id="addPromptStatus" class="form-status" aria-live="polite"></p>
+						</form>
+					</div>
+										<div id="panelSubmissions" class="panel">
+						<h3>User Submissions</h3>
+						<div id="submissionList" class="submission-list"></div>
+						<div class="admin-actions">
+							<button id="exportData" class="secondary small">Export Data</button>
+							<input type="file" id="importFile" accept="application/json" hidden />
+							<button id="importData" class="secondary small">Import Data</button>
+						</div>
+					</div>
+										<div id="panelSubscribers" class="panel">
+											<h3>Subscribers</h3>
+											<div class="panel-head">
+												<div class="inline-controls">
+													<label><input type="radio" name="subFilter" value="new" checked> New</label>
+													<label><input type="radio" name="subFilter" value="all"> All</label>
+													<button id="markAllSubscribersSeen" class="secondary small">Mark all as seen</button>
+												</div>
+												<div id="subscribersMeta" class="small"></div>
+											</div>
+											<div id="subscriberList" class="submission-list"></div>
+											<div class="admin-actions">
+												<button id="subsPrev" class="secondary small">Prev</button>
+												<button id="subsNext" class="secondary small">Next</button>
+											</div>
+										</div>
+										<div id="panelEditors" class="panel">
+											<h3>Editors & Roles</h3>
+											<form id="inviteEditorForm" class="inline-form" novalidate>
+												<input name="email" type="email" required placeholder="editor@email.com" />
+												<select name="role">
+													<option value="editor">Editor</option>
+													<option value="reviewer">Reviewer</option>
+												</select>
+												<input name="password" type="password" required placeholder="temporary password" />
+												<button class="btn primary" type="submit">Invite</button>
+											</form>
+											<div id="inviteStatus" class="form-status" aria-live="polite"></div>
+											<div id="editorList" class="submission-list"></div>
+										</div>
+				</div>
+			</section>
+
+	<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+		<!-- Admin Login Modal -->
+			<div id="adminLoginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" hidden>
+			<div class="modal-backdrop" data-close="true"></div>
+			<div class="modal-content">
+				<h3 id="adminLoginTitle">Admin Login</h3>
+				<form id="adminLoginForm" class="stack" novalidate>
+						<p id="adminLoginInfo" class="form-status">Login with your email and password.</p>
+						<label>Email
+							<input id="loginEmail" type="email" autocomplete="username" required />
+						</label>
+						<label>Password
+							<input id="loginPassword" type="password" autocomplete="current-password" required />
+						</label>
+					<div class="modal-actions">
+						<button type="button" class="secondary" id="adminLoginCancel">Cancel</button>
+						<button type="submit" class="btn primary" id="adminLoginSubmit">Continue</button>
+					</div>
+					<p id="adminLoginStatus" class="form-status" aria-live="polite"></p>
+				</form>
+			</div>
+		</div>
+
+	<script src="script.js" defer></script>
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
